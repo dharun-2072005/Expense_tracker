@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 style="text-align:center;color:white;margin-top:20px;">Welcome to Your Expense Tracker</h2>
+
+<div class="grid">
+    <div class="dashboard-box">💰 Income<br>₹{{ total_income }}</div>
+    <div class="dashboard-box">💸 Expense<br>₹{{ total_expense }}</div>
+    <div class="dashboard-box">📊 Balance<br>₹{{ balance }}</div>
+</div>
+
+<div class="action-buttons">
+    <a href="{% url 'add_expense' %}">➕ Add Expense</a>
+    <a href="{% url 'add_income' %}">💰 Add Income</a>
+</div>
+
+<div class="card">
+    <h3>📈 Reports</h3>
+    <canvas id="monthChart"></canvas>
+</div>
+
+{% comment %} <div class="card">
+    <h3>🧾 Category Breakdown</h3>
+    <canvas id="catChart"></canvas>
+</div> {% endcomment %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const catCtx = document.getElementById('catChart');
+new Chart(catCtx, {
+    type: 'pie',
+    data: {
+        labels: {{ cat_labels|safe }},
+        datasets: [{ data: {{ cat_values|safe }} }]
+    }
+});
+
+const mCtx = document.getElementById('monthChart');
+new Chart(mCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ months|safe }},
+        datasets: [{ label: 'Amount', data: {{ month_values|safe }} }]
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-card">
+    <h2>{{ title }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Title</label>
+        {{ form.title }}
+
+        <label>Amount</label>
+        {{ form.amount }}
+
+        <label>Date</label>
+        <input type="date" name="date" value="{{ form.date.value|default:'' }}" required>
+
+        <label>Category</label>
+        <select name="category" id="categorySelect">
+            <option value="">-- Select Category --</option>
+            {% for cat in form.category.field.queryset %}
+                <option value="{{ cat.id }}">{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+
+        <div class="separator">OR</div>
+
+        <input type="text" placeholder="Create custom category" name="custom_category" id="customCategory">
+
+        <button class="btn-animate" type="submit">Save</button>
+    </form>
+</div>
+
+<script>
+    // Auto-show custom input when user types in dropdown
+    const customInput = document.getElementById('customCategory');
+    const categorySelect = document.getElementById('categorySelect');
+
+    categorySelect.addEventListener('change', () => {
+        if (categorySelect.value !== "") customInput.style.display = "none";
+        else customInput.style.display = "block";
+    });
+</script>
+
+{% endblock %}

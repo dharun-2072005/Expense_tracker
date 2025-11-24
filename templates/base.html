@@ -1,0 +1,34 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">💰 Expense Tracker</div>
+
+    {% if user.is_authenticated %}
+    <ul>
+        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li><a href="{% url 'expense_list' %}">View Expenses</a></li>
+        <li><a href="{% url 'add_expense' %}">Add Expense</a></li>
+        <li><a href="{% url 'add_income' %}">Add Income</a></li>
+        <li><a href="{% url 'logout' %}" class="logout">Logout</a></li>
+    </ul>
+    {% endif %}
+</nav>
+
+<!-- CONTENT -->
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

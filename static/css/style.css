@@ -1,0 +1,229 @@
+/* =========================
+    GLOBAL STYLES
+========================= */
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* =========================
+    NAVBAR
+========================= */
+.navbar {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    padding: 15px;
+    text-align: center;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+}
+
+.navbar a {
+    margin: 0 15px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #ffe97f;
+}
+
+/* =========================
+    CARDS
+========================= */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    animation: fadeIn 0.7s ease-out;
+}
+
+.auth-card {
+    width: 350px;
+    margin: 80px auto;
+}
+
+/* =========================
+    DASHBOARD BOXES
+========================= */
+.grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.dashboard-box {
+    flex: 1;
+    background: #fff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 18px;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.dashboard-box:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+    BUTTONS
+========================= */
+.btn-primary {
+    display:block;
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    background:#0066ff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.btn-primary:hover {
+    background:#004bcc;
+}
+
+.action-buttons {
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:20px;
+}
+
+.action-buttons a {
+    background:#ff6f61;
+    padding:12px 22px;
+    font-size:16px;
+    color:white;
+    border-radius:8px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.action-buttons a:hover {
+    background:#e5564c;
+    transform:scale(1.05);
+}
+
+/* =========================
+    FORMS
+========================= */
+input, select {
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+/* Smooth animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== FORM CARD ===== */
+.form-card {
+    width: 450px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    animation: slideUp 0.6s ease-out;
+}
+
+/* Labels */
+form label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    display: block;
+    font-size: 15px;
+}
+
+/* Inputs */
+form input, form select {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    margin-bottom: 14px;
+}
+
+/* On focus */
+form input:focus, form select:focus {
+    border-color: #0077ff;
+    box-shadow: 0px 0px 6px rgba(0,119,255,0.4);
+}
+
+/* OR separator */
+.separator {
+    text-align: center;
+    font-size: 14px;
+    margin: 10px 0;
+    color: #777;
+}
+
+/* Button animation */
+.btn-animate {
+    background: linear-gradient(135deg, #ff5722, #ff9800);
+    width: 100%;
+    border: none;
+    padding: 12px;
+    font-size: 17px;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.25s ease-in-out, box-shadow 0.25s;
+}
+
+/* Hover */
+.btn-animate:hover {
+    transform: scale(1.07);
+    box-shadow: 0 8px 18px rgba(255,136,0,0.5);
+}
+
+/* Pop in animation */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.switch-text {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.switch-text a {
+    color: #4CAF50;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.switch-text a:hover {
+    color: #2f8f2f;
+}
+
